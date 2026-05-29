@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= storeName %></title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <h2><%= storeName %></h2>
+  <a href="#products">المنتجات</a>
+</nav>
+<section class="hero">
+  <div>
+    <h1><%= storeName %></h1>
+    <p>موقع إلكتروني احترافي مربوط ببوت ديسكورد للتحكم الكامل بالمنتجات والخصومات والمخزون.</p>
+    <a class="btn" href="#products">عرض المنتجات</a>
+  </div>
+</section>
+<section id="products" class="products">
+  <h2>منتجات المتجر</h2>
+  <% if (products.length === 0) { %>
+    <div class="empty">لا يوجد منتجات حاليًا. أضف منتج من الديسكورد باستخدام /add-product</div>
+  <% } %>
+  <div class="grid">
+    <% products.forEach(product => { %>
+      <div class="product">
+        <% if (product.image) { %>
+          <img src="<%= product.image %>" alt="">
+        <% } else { %>
+          <div class="placeholder">AEON</div>
+        <% } %>
+        <h3><%= product.name %></h3>
+        <p><%= product.description %></p>
+        <% if (product.discount > 0) { %>
+          <span class="discount">خصم <%= product.discount %>%</span>
+          <div class="price"><del><%= product.price %></del><b><%= finalPrice(product) %></b></div>
+        <% } else { %>
+          <div class="price"><b><%= product.price %></b></div>
+        <% } %>
+        <div class="stock">المخزون: <%= product.stock %></div>
+        <button>اطلب الآن</button>
+      </div>
+    <% }) %>
+  </div>
+</section>
+<footer>
+  <p>© <%= storeName %> - Powered by Discord Bot</p>
+</footer>
+</body>
+</html>
